@@ -10,7 +10,7 @@
   # BOOT / KERNEL
   ############################################################################
 
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   boot.initrd.availableKernelModules = [ "uas" ];
 
@@ -18,8 +18,11 @@
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  boot.blacklistedKernelModules = [ ];
   boot.kernelModules = [ "i2c-dev" ];
   boot.extraModulePackages = with config.boot.kernelPackages; [ ];
+  hardware.firmware = with pkgs; [ linux-firmware ];
+  hardware.enableRedistributableFirmware = true;
   hardware.i2c.enable = true;
 
   ############################################################################
@@ -29,6 +32,12 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
+    extraPackages = with pkgs; [ intel-vaapi-driver libvdpau-va-gl ];
+  };
+
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "i965";
+    NIXOS_OZONE_WL = "1";
   };
 
   ############################################################################
@@ -71,6 +80,7 @@
     noto-fonts-cjk-sans
     liberation_ttf
     adwaita-fonts
+    corefonts
   ];
 
   ############################################################################
@@ -87,11 +97,6 @@
   programs.throne = {
     enable = true;
     tunMode.enable = true;
-  };
-
-  services.displayManager.autoLogin = {
-    enable = true;
-    user = "nix-nb";
   };
 
   virtualisation.libvirtd.enable = true;
@@ -117,7 +122,6 @@
 
   services.udev.extraRules = ''
     KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
-    SUBSYSTEM=="input", ATTRS{phys}=="usb-0000:02:00.0-5.3/input1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
 '';
 
   ############################################################################
@@ -155,12 +159,12 @@
   # USERS
   ############################################################################
 
-  users.groups.nixnb = {};
+  users.groups.nixuser = {};
 
-  users.users."nixnb" = {
+  users.users."nixuser" = {
     isNormalUser = true;
-    group = "nixnb";
-    description = "NIX OS";
+    group = "nixuser";
+    description = "nixuser";
     extraGroups = [ "networkmanager" "wheel" "i2c" "kvm" "libvirtd" "adbusers" ];
     packages = with pkgs; [ ];
   };
@@ -172,10 +176,21 @@
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users."nixnb" = { ... }: {
+  home-manager.users."nixuser" = { ... }: {
   imports = [ plasma-manager.homeModules.plasma-manager ];
 
   home.stateVersion = "26.05";
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "librewolf.desktop";
+      "x-scheme-handler/http" = "librewolf.desktop";
+      "x-scheme-handler/https" = "librewolf.desktop";
+      "x-scheme-handler/about" = "librewolf.desktop";
+      "x-scheme-handler/unknown" = "librewolf.desktop";
+    };
+  };
 
   programs.plasma = {
     enable = true;
@@ -186,18 +201,18 @@
     };
 
     fonts = {
-      general      = { family = "Noto Sans"; pointSize = 12; };
-      fixedWidth   = { family = "Hack";      pointSize = 12; };
-      small        = { family = "Noto Sans"; pointSize = 10; };
-      toolbar      = { family = "Noto Sans"; pointSize = 12; };
-      menu         = { family = "Noto Sans"; pointSize = 12; };
-      windowTitle  = { family = "Noto Sans"; pointSize = 10; };
+      general       = { family = "Noto Sans"; pointSize = 12; };
+      fixedWidth    = { family = "Hack";      pointSize = 12; };
+      small         = { family = "Noto Sans"; pointSize = 10; };
+      toolbar       = { family = "Noto Sans"; pointSize = 12; };
+      menu          = { family = "Noto Sans"; pointSize = 12; };
+      windowTitle   = { family = "Noto Sans"; pointSize = 10; };
     };
 
     panels = [
       {
-        location = "top";
-        height = 38;
+        location = "bottom";
+        height = 44;
         floating = true;
         hiding = "dodgewindows";
 
@@ -220,12 +235,16 @@
 
     kscreenlocker = {
       lockOnResume = true;
-      timeout = 20;
+      timeout = 30;
       autoLock = true;
     };
 
-    configFile."baloofilerc"."Basic Settings"."Indexing-Enabled" = false;
+    configFile."ksmserverrc"."General"."loginMode" = "emptySession";
     configFile."kwinrc"."Effect-overview"."BorderActivate" = "";
+    configFile."kdeglobals"."General"."AccentColorFromWallpaper" = true;
+    configFile."baloofilerc"."Basic Settings"."Indexing-Enabled" = false;
+    configFile."kwalletrc"."Wallet"."Enabled" = false;
+    configFile."kdeglobals"."General"."BrowserApplication" = "librewolf.desktop";
   };
 };
   ############################################################################
@@ -266,6 +285,8 @@
     gnome-disk-utility
     kdePackages.kcalc
     kdePackages.ark
+    #gnome-software
+    #resources
     localsend
     gapless
     darkly
@@ -274,24 +295,27 @@
     throne
 
     # !! Пользовательские программы
+    #pkgs-unstable.kdePackages.kdenlive
     onlyoffice-desktopeditors
     pkgs-unstable.librewolf
+    #pkgs-unstable.chromium
+    #libreoffice-qt
     qbittorrent
-    obs-studio
     obsidian
     inkscape
     audacity
+    #blender
     freecad
-    vscodium
-    reaper
+    vscode
+    #reaper
     krita
     vlc
 
     # кодеки
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-plugins-bad
-    gst_all_1.gst-plugins-ugly
-    gst_all_1.gst-libav
+    #gst_all_1.gst-plugins-good
+    #gst_all_1.gst-plugins-bad
+    #gst_all_1.gst-plugins-ugly
+    #gst_all_1.gst-libav
 
   ];
 
@@ -300,10 +324,21 @@
   ############################################################################
 
   zramSwap = {
-  enable = false;
-  memoryPercent = 20;   # % от RAM, отводимый под zram
-  algorithm = "zstd";
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 100;
+    #memoryMax = 2 * 1024 * 1024 * 1024;
+    priority = 100;
   };
+
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+    "vm.page-cluster" = 0;
+  };
+
+  services.earlyoom.enable = true;
 
   ############################################################################
   # NIX GARBAGE COLLECTION
@@ -322,6 +357,15 @@
   ############################################################################
   # SYSTEM / NIX
   ############################################################################
+
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
+  nix.daemonIOSchedPriority = 7;
+
+  nix.settings = {
+    max-jobs = "auto";
+    cores = 2;
+  };
 
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
