@@ -41,7 +41,7 @@
   };
 
   ############################################################################
-  # SHELL (fish)
+  # SHELL
   ############################################################################
 
   programs.fish.enable = true;
@@ -67,7 +67,7 @@
   };
 
   services.xserver.xkb = {
-    layout = "us,ru";
+    layout = "uk,us,ru";
     variant = ",";
   };
 
@@ -211,8 +211,8 @@
 
     panels = [
       {
-        location = "bottom";
-        height = 44;
+        location = "top";
+        height = 34;
         floating = true;
         hiding = "dodgewindows";
 
@@ -278,45 +278,43 @@
     qemu
     OVMF
 
-
     # DE Packages
     kdePackages.filelight
-    gnome-sound-recorder
+    #gnome-sound-recorder
     gnome-disk-utility
     kdePackages.kcalc
     kdePackages.ark
     #gnome-software
     #resources
-    localsend
-    gapless
-    darkly
-    papers
-    pinta
+    #localsend
+    #gapless
+    #darkly
+    #papers
+    #pinta
     throne
 
     # !! Пользовательские программы
     #pkgs-unstable.kdePackages.kdenlive
-    onlyoffice-desktopeditors
+    #onlyoffice-desktopeditors
     pkgs-unstable.librewolf
     #pkgs-unstable.chromium
     #libreoffice-qt
-    qbittorrent
-    obsidian
-    inkscape
-    audacity
+    #qbittorrent
+    #obsidian
+    #inkscape
+    #audacity
     #blender
-    freecad
-    vscode
+    #freecad
+    #vscode
     #reaper
-    krita
-    vlc
+    #krita
+    #vlc
 
     # кодеки
     #gst_all_1.gst-plugins-good
     #gst_all_1.gst-plugins-bad
     #gst_all_1.gst-plugins-ugly
     #gst_all_1.gst-libav
-
   ];
 
   ############################################################################
