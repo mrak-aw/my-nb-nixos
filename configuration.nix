@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, plasma-manager, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
   imports = [
@@ -170,18 +170,10 @@
   };
 
   ############################################################################
-  # HOME-MANAGER / PLASMA-MANAGER
+  # MIME / DEFAULT APPS
   ############################################################################
 
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-
-  home-manager.users."nixuser" = { ... }: {
-  imports = [ plasma-manager.homeModules.plasma-manager ];
-
-  home.stateVersion = "26.05";
-
-  xdg.mimeApps = {
+  xdg.mime = {
     enable = true;
     defaultApplications = {
       "text/html" = "librewolf.desktop";
@@ -192,61 +184,6 @@
     };
   };
 
-  programs.plasma = {
-    enable = true;
-
-    workspace = {
-      lookAndFeel = "org.kde.breezedark.desktop";
-      colorScheme = "BreezeDark";
-    };
-
-    fonts = {
-      general       = { family = "Noto Sans"; pointSize = 12; };
-      fixedWidth    = { family = "Hack";      pointSize = 12; };
-      small         = { family = "Noto Sans"; pointSize = 10; };
-      toolbar       = { family = "Noto Sans"; pointSize = 12; };
-      menu          = { family = "Noto Sans"; pointSize = 12; };
-      windowTitle   = { family = "Noto Sans"; pointSize = 10; };
-    };
-
-    panels = [
-      {
-        location = "top";
-        height = 34;
-        floating = true;
-        hiding = "dodgewindows";
-
-        widgets = [
-          "org.kde.plasma.kickoff"
-          "org.kde.plasma.pager"
-          {
-            iconTasks.launchers = [
-              "applications:systemsettings.desktop"
-              "applications:org.kde.dolphin.desktop"
-              "applications:org.kde.konsole.desktop"
-              "applications:librewolf.desktop"
-            ];
-          }
-          "org.kde.plasma.systemtray"
-          "org.kde.plasma.digitalclock"
-        ];
-      }
-    ];
-
-    kscreenlocker = {
-      lockOnResume = true;
-      timeout = 30;
-      autoLock = true;
-    };
-
-    configFile."ksmserverrc"."General"."loginMode" = "emptySession";
-    configFile."kwinrc"."Effect-overview"."BorderActivate" = "";
-    configFile."kdeglobals"."General"."AccentColorFromWallpaper" = true;
-    configFile."baloofilerc"."Basic Settings"."Indexing-Enabled" = false;
-    configFile."kwalletrc"."Wallet"."Enabled" = false;
-    configFile."kdeglobals"."General"."BrowserApplication" = "librewolf.desktop";
-  };
-};
   ############################################################################
   # FILESYSTEMS / MOUNTS
   ############################################################################
