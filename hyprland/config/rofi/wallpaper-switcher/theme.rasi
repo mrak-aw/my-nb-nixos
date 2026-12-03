@@ -1,0 +1,49 @@
+@import "../config.rasi"
+
+window {
+    width:                      1250px;
+    height:                     350px;
+}
+
+mainbox {
+    enabled:                    true;
+    spacing:                    16px;
+    margin:                     10px;
+    padding:                    0px;
+    border:                     0px solid;
+    border-radius:              12px;
+    background-color:           transparent;
+    children:                   [ "inputbar", "listview" ];
+}
+
+prompt {
+    enabled:                    false;
+}
+
+entry {
+    placeholder:                "Select Wallpaper...";
+    text-color:                 @fg2;
+
+}
+
+listview {
+    columns:                    3;
+    lines:                      0;
+    flow:                       vertical;
+    fixed-columns:              false;
+    spacing:                    8px;
+}
+
+element {
+    orientation:                vertical;
+    padding:                    4px;
+    border-radius:              4px;
+    children:                   [ "element-icon" ];
+}
+
+element-icon {
+    size:                       240px;
+    squared:                    true;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}

@@ -1,0 +1,17 @@
+@import "../config.rasi"
+
+window {
+    width:                      560px;
+}
+
+prompt {
+    enabled:                    false;
+}
+
+entry {
+    placeholder:                "Текст или префикс (напр. de: текст)...";
+}
+
+listview {
+    lines:                      4;
+}

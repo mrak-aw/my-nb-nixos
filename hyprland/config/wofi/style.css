@@ -1,0 +1,100 @@
+@define-color bg0    #0e1415;
+@define-color bg1    #1b2122;
+@define-color bg2    #252b2c;
+@define-color bg3    #303637;
+@define-color bg4    #3f484a;
+
+@define-color fg0    #dee3e4;
+@define-color fg1    #bfc8ca;
+@define-color fg2    #899294;
+@define-color fg3    #3f484a;
+@define-color fg4    #0e1415;
+
+@define-color accent #81d3e0;
+
+* {
+    outline: none;
+}
+
+window {
+    margin: 1px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    position: relative;
+}
+
+/* Ввод */
+#input {
+margin: 10px;
+padding: 4px 10px;
+border: none;
+border-radius: 8px;
+background-color: @bg2;
+color: @fg0;
+}
+
+
+#outer-box {
+background-color: @bg0;
+border-radius: 12px;
+}
+
+/* Основные контейнеры */
+#inner-box {
+margin: 8px;
+background: transparent;
+background-color: transparent;
+border-radius: 12px;
+border: none;
+}
+
+#input:focus {
+border: 1px solid @accent;
+box-shadow: none;
+}
+
+/* Прокрутка */
+#scroll {
+margin: 0px 2px 4px 2px;
+border: none;
+border-radius: 8px;
+background: transparent;
+}
+
+scrollbar {
+    background: transparent;
+}
+
+scrollbar slider {
+    background-color: @fg0;
+    border-radius: 6px;
+}
+
+scrollbar slider:hover,
+scrollbar slider:active {
+    background-color: @fg0;
+}
+
+/* Текст элементов */
+#text {
+margin: 6px;
+color: @fg0;
+}
+
+#entry {
+background-color: @bg0;
+margin: 0px;
+padding: 4px 0px 4px 8px;
+border-radius: 8px;
+}
+
+#entry:selected {
+background-color: @bg2;
+padding: 4px 0px 4px 8px;
+border-radius: 8px;
+}
+
+#text:selected {
+color: @fg0;
+}

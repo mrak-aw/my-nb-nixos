@@ -96,6 +96,8 @@
     adwaita-fonts
     corefonts
     hack-font
+    font-awesome
+    material-symbols
     nerd-fonts.symbols-only
   ];
 
@@ -239,6 +241,62 @@
   };
 
   ############################################################################
+  # DOTFILES (HYPRLAND / WAYBAR / ROFI / SWAYNC / MATUGEN / WOFI)
+  ############################################################################
+
+  system.activationScripts.hyprlandDotfiles = {
+    deps = [ "users" "groups" ];
+    text = "${pkgs.writeShellScript "sync-hyprland-dotfiles" ''
+      set -euo pipefail
+      export PATH="${pkgs.lib.makeBinPath [ pkgs.coreutils pkgs.findutils ]}:$PATH"
+
+      src="${./config}"
+      dst="/home/nixuser/.config"
+
+      mkdir -p "$dst" \
+        "$dst/foot" \
+        "$dst/gtk-3.0" \
+        "$dst/gtk-4.0" \
+        "$dst/qt5ct/colors" \
+        "$dst/qt6ct/colors" \
+        "/home/nixuser/.local/share/color-schemes" \
+        "/home/nixuser/Pictures/Screenshots" \
+        "/home/nixuser/Pictures/wallpapers"
+
+      # Статические конфиги и скрипты синхронизируются как обычные файлы
+      # (нужно для относительных @import и +x прав), а цветовые файлы matugen
+      # записываются только при отсутствии, чтобы не затирать смену темы.
+      while IFS= read -r -d "" rel; do
+        rel="''${rel#./}"
+        target="$dst/$rel"
+        mkdir -p "$(dirname "$target")"
+        case "$rel" in
+          hypr/colors.lua|hypr/hyprlock/colors.conf|waybar/colors.css|swaync/colors.css|rofi/colors.rasi|wofi/style.css|wofi/wallpaper-switcher/style.css)
+            if [ ! -e "$target" ]; then
+              install -m 644 "$src/$rel" "$target"
+            fi
+            ;;
+          *.sh)
+            install -m 755 "$src/$rel" "$target"
+            ;;
+          *)
+            install -m 644 "$src/$rel" "$target"
+            ;;
+        esac
+      done < <(cd "$src" && find . -type f -print0)
+
+      chown -R nixuser:nixuser "$dst"
+      chown nixuser:nixuser \
+        "/home/nixuser/.local" \
+        "/home/nixuser/.local/share" \
+        "/home/nixuser/.local/share/color-schemes" \
+        "/home/nixuser/Pictures" \
+        "/home/nixuser/Pictures/Screenshots" \
+        "/home/nixuser/Pictures/wallpapers"
+    ''}";
+  };
+
+  ############################################################################
   # FILESYSTEMS / MOUNTS
   ############################################################################
 
@@ -272,23 +330,31 @@
     # Hyprland & Wayland обвязка (Linux-cofiguration)
     foot
     rofi
+    wofi
     waybar
     awww
     matugen
     hypridle
     hyprlock
+    hyprshot
+    swappy
     hyprcursor
     wl-clipboard
     cliphist
     polkit_gnome
-    mako
+    swaynotificationcenter
     grim
     slurp
     brightnessctl
     playerctl
     pavucontrol
+    lxqt.pavucontrol-qt
+    jq
+    curl
+    gawk
     adwaita-icon-theme
     nwg-look
+    gapless
 
     # Dolphin, темы KDE/Qt (breeze.colors / qt6ct) и DE-утилиты
     kdePackages.dolphin
@@ -314,7 +380,7 @@
     pkgs-unstable.librewolf
 
     # Примечание по программам из hyprland.lua, которых нет в nixpkgs:
-    # - materialgram, codium, g4music ставятся через flatpak (Flathub настроен выше)
+    # - materialgram и codium ставятся через flatpak (Flathub настроен выше)
     # - antigravity (~/Portables-Apps/...) запускается за счёт FixFHS.nix (nix-ld/appimage)
     # - helium и legacy-launcher отсутствуют в официальном nixpkgs (через AppImage/overlay/flatpak)
   ];

@@ -1,0 +1,225 @@
+/* CONFIGURATION */
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    scroll-method:              1;
+    display-drun:               "  ";
+    display-run:                "  ";
+    display-filebrowser:        "  ";
+    drun-display-format:        "{name}";
+    font:                       "Noto Sans, Symbols Nerd Font 12";
+    drun-show-actions:          false;
+    terminal:                   "foot";
+    case-sensitive:             false;
+    matching:                   "normal";
+    cycle:                      false;
+    hover-select:               false;
+    click-to-exit:              true;
+    me-select-entry:            "MousePrimary";
+    me-accept-entry:            "MouseDPrimary";
+}
+
+@import "colors.rasi"
+
+/* RESET */
+* {
+    font:                       "Noto Sans, Symbols Nerd Font 12";
+    background-color:           transparent;
+    text-color:                 @fg0;
+    margin:                     0px;
+    padding:                    0px;
+}
+
+/* WINDOW */
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    fullscreen:                 false;
+    width:                      380px;
+    x-offset:                   0px;
+    y-offset:                   0px;
+
+    enabled:                    true;
+    border:                     0px solid;
+    border-color:               @bg2;
+    border-radius:              12px;
+    background-color:           @bg0;
+    cursor:                     "default";
+}
+
+/* MAIN CONTAINERS */
+mainbox {
+    enabled:                    true;
+    spacing:                    6px;
+    margin:                     4px;
+    padding:                    0px;
+    border:                     0px solid;
+    border-radius:              12px;
+    background-color:           transparent;
+    children:                   [ "inputbar", "listview" ];
+}
+
+/* INPUT */
+inputbar {
+    enabled:                    true;
+    spacing:                    0px;
+    margin:                     0px;
+    padding:                    6px 12px;
+    border:                     1px solid;
+    border-color:               transparent;
+    border-radius:              8px;
+    background-color:           @bg2;
+    text-color:                 @fg0;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                    true;
+    padding:                    4px 0px;
+    font:                       "Symbols Nerd Font, Noto Sans 12";
+    background-color:           inherit;
+    text-color:                 @fg1;
+}
+
+entry {
+    enabled:                    true;
+    background-color:           inherit;
+    text-color:                 @fg2;
+    cursor:                     text;
+    placeholder:                "Search...";
+}
+
+/* LISTVIEW & SCROLL */
+listview {
+    enabled:                    true;
+    columns:                    1;
+    lines:                      13;
+    cycle:                      false;
+    dynamic:                    true;
+    scrollbar:                  true;
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               false;
+    fixed-columns:              false;
+
+    spacing:                    0px;
+    margin:                     0px;
+    padding:                    0px;
+    border:                     0px solid;
+    background-color:           transparent;
+    text-color:                 @fg0;
+    cursor:                     "default";
+}
+
+scrollbar {
+    width:                      4px;
+    border:                     0px;
+    border-radius:              6px;
+    background-color:           transparent;
+    handle-color:               @bg2;
+    handle-width:               5px;
+    handle-rounded-corners:     true;
+    margin:                     4px 0px 4px 4px;
+    padding:                    0px;
+}
+
+/* ENTRIES */
+element {
+    enabled:                    true;
+    spacing:                    8px;
+    margin:                     2px;
+    padding:                    2px 4px;
+    border:                     0px solid;
+    border-color:               transparent;
+    border-radius:              8px;
+    background-color:           transparent;
+    text-color:                 @fg0;
+    cursor:                     pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           transparent;
+    text-color:                 @fg0;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:           transparent;
+    text-color:                 @accent;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:           transparent;
+    text-color:                 @accent;
+}
+
+element selected.normal {
+    background-color:           @bg2;
+    text-color:                 @fg0;
+    border-color:               @accent;
+}
+
+element selected.urgent {
+    background-color:           @bg2;
+    text-color:                 @accent;
+    border-color:               @accent;
+}
+
+element selected.active {
+    background-color:           @bg2;
+    text-color:                 @accent;
+    border-color:               @accent;
+}
+
+element-icon {
+    background-color:           transparent;
+    text-color:                 inherit;
+    size:                       32px;
+    cursor:                     inherit;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    highlight:                  inherit;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}
+
+/* MESSAGE & MODE SWITCHER */
+message {
+    padding:                    6px 8px;
+    margin:                     0px 4px;
+    border:                     1px solid;
+    border-color:               @bg2;
+    border-radius:              8px;
+    background-color:           @bg2;
+}
+
+textbox {
+    background-color:           transparent;
+    text-color:                 @fg0;
+}
+
+sidebar,
+mode-switcher {
+    border:                     0px;
+    spacing:                    4px;
+}
+
+button {
+    padding:                    6px;
+    border-radius:              8px;
+    background-color:           transparent;
+    text-color:                 @fg0;
+    cursor:                     pointer;
+}
+
+button selected {
+    background-color:           @bg2;
+    text-color:                 @accent;
+}

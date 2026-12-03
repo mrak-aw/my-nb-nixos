@@ -1,0 +1,19 @@
+# WINDOW
+width=850
+height=600
+location=center
+layer=overlay
+
+# LAYOUT
+columns=3
+image_size=250x141
+hide_scroll=false
+
+# SEARCH & INPUT
+show=dmenu
+prompt=Select Wallpaper
+insensitive=true
+sort_order=alphabetical
+
+# DISPLAY & IMAGES
+allow_images=true

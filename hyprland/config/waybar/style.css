@@ -1,0 +1,249 @@
+@import url("colors.css");
+
+* {
+	all: unset;
+	font-family: "Noto Sans", "Font Awesome 6 Free Solid";
+}
+
+window#waybar {
+	background-color: @bg0;
+	border: none;
+	border-radius: 0px;
+	font-size: 15px;
+	font-weight: 700;
+	transition-property: background-color;
+	transition-duration: .5s;
+}
+
+menu {
+	background-color: @bg0;
+	border: 1px solid @bg2;
+	border-radius: 12px;
+	font-size: 90%;
+	padding: 6px;
+}
+
+menu menuitem {
+	background-color: transparent;
+	color: @fg0;
+	padding: 4px 10px;
+	border-radius: 8px;
+}
+
+menu menuitem:hover {
+	background-color: @bg4;
+	color: @fg0;
+}
+
+menu menuitem arrow {
+	color: @fg0;
+	min-width: 16px;
+	min-height: 16px;
+	-gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+
+menu menuitem:hover arrow {
+	color: @fg0;
+}
+
+menu separator {
+	background-color: @bg2;
+	min-height: 1px;
+	margin: 4px 10px;
+}
+
+tooltip {
+	background-color: @bg0;
+	border-radius: 12px;
+	padding: 4px;
+}
+
+tooltip label,
+#tooltip label,
+#tooltip {
+background-color: @bg0;
+color: @fg0;
+padding: 4px 8px;
+}
+
+#custom-brightness {
+background-color: @bg2;
+margin: 3px 0px 3px 0px;
+border-radius: 0px 12px 12px 0px;
+min-width: 4px;
+}
+
+#custom-brightness:hover {
+background-color: @bg4;
+}
+
+#taskbar {
+background-color: @bg2;
+margin: 3px 2px 3px 4px;
+border-radius: 12px;
+}
+
+#taskbar button {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 8px;
+border-radius: 12px;
+}
+
+#taskbar button:hover {
+background-color: @bg2;
+border-radius: 12px;
+}
+
+#taskbar button.active {
+background-color: @accent;
+border-radius: 12px;
+}
+
+#mpris {
+color: @accent;
+font-size: 90%;
+padding: 0px 10px;
+margin: 3px 2px;
+border-radius: 12px;
+}
+
+#mpris.paused {
+color: @fg0;
+}
+
+#workspaces {
+background-color: @bg2;
+margin: 3px 5px;
+border-radius: 12px;
+}
+
+#workspaces button {
+background-color: @bg2;
+color: @fg0;
+min-width: 30px;
+margin: 0px;
+border-radius: 12px;
+}
+
+#workspaces button.active {
+background-color: @accent;
+color: @fg4;
+min-width: 30px;
+margin: 0px;
+border-radius: 12px;
+}
+
+#workspaces button.empty {
+color: @bg0;
+border-radius: 12px;
+}
+
+#tray {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 4px;
+margin: 3px 5px;
+border-radius: 12px;
+}
+
+#tray > .passive {
+-gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+-gtk-icon-effect: highlight;
+}
+
+#tray > .passive,
+#tray > .active,
+#tray > .needs-attention,
+#tray > widget > image {
+padding: 0px 4px;
+margin: 0;
+min-width: 18px;
+}
+
+#pulseaudio {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px ;
+margin: 3px 0px 3px 0px;
+}
+
+#bluetooth {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px 0px 10px;
+margin: 3px 0px 3px 0px;
+border-radius: 12px 0px 0px 12px;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+color: @bg4;
+}
+
+#bluetooth.connected {
+color: @fg0;
+}
+
+#backlight {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px ;
+margin: 3px 0px 3px 0px;
+}
+
+#custom-ddc-brightness {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px ;
+margin: 3px 0px 3px 0px;
+}
+
+#battery {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px;
+margin: 3px 0px 3px 0px;
+border-radius: 0px;
+}
+
+#battery.charging {
+color: @accent;
+}
+
+#custom-notifications {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 5px ;
+margin: 3px 0px 3px 0px;
+}
+
+#language {
+background-color: @bg2;
+color: @accent;
+padding: 0px 5px ;
+margin: 3px 0px 3px 0px;
+min-width: 25px;
+}
+
+#clock {
+background-color: @bg2;
+color: @fg0;
+padding: 0px 10px 0px 5px;
+margin: 3px 4px 3px 0px;
+border-radius: 0px 12px 12px 0px;
+}
+
+#custom-volume {
+background-color: @bg2;
+margin: 3px 0px 3px 0px;
+border-radius: 12px 0px 0px 12px;
+min-width: 4px;
+}
+
+#custom-volume:hover {
+background-color: @bg4;
+}

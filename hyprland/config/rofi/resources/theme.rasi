@@ -1,0 +1,15 @@
+@import "../config.rasi"
+
+window {
+    width:                      680px;
+}
+
+mainbox {
+    children:                   [ "listview" ];
+}
+
+listview {
+    lines:                      10;
+    dynamic:                    true;
+    scrollbar:                  false;
+}

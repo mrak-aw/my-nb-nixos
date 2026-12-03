@@ -1,0 +1,28 @@
+# WINDOW
+width=380px
+height=600px
+location=center
+layer=overlay
+gtk_dark=false
+term=foot
+
+# LAYOUT
+columns=1
+orientation=vertical
+halign=fill
+content_halign=fill
+dynamic_lines=true
+hide_scroll=false
+line_wrap=word_char
+
+# SEARCH & INPUT
+show=dmenu
+prompt=Search...
+filter_rate=1000
+insensitive=true
+no_actions=true
+
+# DISPLAY & IMAGES
+allow_images=true
+image_size=32
+allow_markup=true

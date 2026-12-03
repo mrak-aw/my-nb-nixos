@@ -1,0 +1,100 @@
+@define-color bg0    {{colors.surface.default.hex}};
+@define-color bg1    {{colors.surface_container.default.hex}};
+@define-color bg2    {{colors.surface_container_high.default.hex}};
+@define-color bg3    {{colors.surface_container_highest.default.hex}};
+@define-color bg4    {{colors.surface_variant.default.hex}};
+
+@define-color fg0    {{colors.on_surface.default.hex}};
+@define-color fg1    {{colors.on_surface_variant.default.hex}};
+@define-color fg2    {{colors.outline.default.hex}};
+@define-color fg3    {{colors.outline_variant.default.hex}};
+@define-color fg4    {{colors.surface.default.hex}};
+
+@define-color accent {{colors.primary.default.hex}};
+
+* {
+    outline: none;
+}
+
+window {
+    margin: 1px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    position: relative;
+}
+
+/* Ввод */
+#input {
+margin: 10px;
+padding: 4px 10px;
+border: none;
+border-radius: 8px;
+background-color: @bg2;
+color: @fg0;
+}
+
+
+#outer-box {
+background-color: @bg0;
+border-radius: 12px;
+}
+
+/* Основные контейнеры */
+#inner-box {
+margin: 8px;
+background: transparent;
+background-color: transparent;
+border-radius: 12px;
+border: none;
+}
+
+#input:focus {
+border: 1px solid @accent;
+box-shadow: none;
+}
+
+/* Прокрутка */
+#scroll {
+margin: 0px 2px 4px 2px;
+border: none;
+border-radius: 8px;
+background: transparent;
+}
+
+scrollbar {
+    background: transparent;
+}
+
+scrollbar slider {
+    background-color: @fg0;
+    border-radius: 6px;
+}
+
+scrollbar slider:hover,
+scrollbar slider:active {
+    background-color: @fg0;
+}
+
+/* Текст элементов */
+#text {
+margin: 6px;
+color: @fg0;
+}
+
+#entry {
+background-color: @bg0;
+margin: 0px;
+padding: 4px 0px 4px 8px;
+border-radius: 8px;
+}
+
+#entry:selected {
+background-color: @bg2;
+padding: 4px 0px 4px 8px;
+border-radius: 8px;
+}
+
+#text:selected {
+color: @fg0;
+}

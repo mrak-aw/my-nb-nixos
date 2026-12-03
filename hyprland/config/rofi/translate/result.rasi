@@ -1,0 +1,27 @@
+@import "input.rasi"
+
+window {
+    width:                      580px;
+}
+
+mainbox {
+    children:                   [ "inputbar", "message", "listview" ];
+    spacing:                    8px;
+}
+
+entry {
+    placeholder:                "Новый текст (или код: текст)...";
+}
+
+message {
+    padding:                    10px 12px;
+    margin:                     0px;
+}
+
+textbox {
+    text-color:                 @fg0;
+}
+
+listview {
+    lines:                      3;
+}
